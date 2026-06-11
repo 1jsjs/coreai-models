@@ -43,6 +43,11 @@ def test_filter_by_family_and_variant() -> None:
     assert all(p.family == "qwen3" and p.variant == "iOS" for p in qwen3_ne)
 
 
+def test_qwen3_moe_family_filter_finds_coder_preset() -> None:
+    qwen3_moe = filter_presets(LLM_PRESETS, family="qwen3_moe", variant="macOS")
+    assert [p.short_name for p in qwen3_moe] == ["qwen3-coder-30b-a3b-instruct"]
+
+
 def test_filter_excludes_experimental_by_default() -> None:
     presets = [
         ModelPreset("real", "x/r", "fam", "llm", "macOS", "4bit", "float16", 8192),

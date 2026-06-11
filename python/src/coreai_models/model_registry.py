@@ -86,7 +86,7 @@ LLM_PRESETS: list[ModelPreset] = [
     ModelPreset(
         "qwen3-coder-30b-a3b-instruct",
         "Qwen/Qwen3-Coder-30B-A3B-Instruct",
-        "qwen3",
+        "qwen3_moe",
         "llm",
         "macOS",
         "4bit",
